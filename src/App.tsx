@@ -33,6 +33,216 @@ import {
   Database
 } from 'lucide-react';
 
+interface ParsedBackupData {
+  inventory?: any[];
+  reflections?: { [key: string]: string };
+  bookmarks?: { [key: string]: boolean };
+}
+
+function parseAnyInput(text: string): ParsedBackupData {
+  const trimmed = text.trim();
+  
+  // 1. Try default JSON parsing first
+  if (trimmed.startsWith('{')) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (parsed && (parsed.app === "aa_step8_study" || parsed.inventory || parsed.reflections || parsed.bookmarks)) {
+        return {
+          inventory: parsed.inventory,
+          reflections: parsed.reflections,
+          bookmarks: parsed.bookmarks
+        };
+      }
+    } catch (e) {
+      // JSON syntax error, let's fallback to TXT report parsing
+    }
+  }
+
+  // 1.2. Try Base64 encoded JSON parsing (from "Copiar Código de Backup")
+  try {
+    const decoded = decodeURIComponent(escape(atob(trimmed)));
+    if (decoded.startsWith('{')) {
+      const parsed = JSON.parse(decoded);
+      if (parsed && (parsed.app === "aa_step8_study" || parsed.inventory || parsed.reflections || parsed.bookmarks)) {
+        return {
+          inventory: parsed.inventory,
+          reflections: parsed.reflections,
+          bookmarks: parsed.bookmarks
+        };
+      }
+    }
+  } catch (e) {
+    // Not a base64 json, continue to TXT report parsing
+  }
+
+  // 2. Try parsing human-readable .txt report
+  const parsedData: ParsedBackupData = {};
+
+  // Check if it's the reflections report
+  if (trimmed.includes("CADERNO DE REFLEXÕES")) {
+    const reflections: { [key: string]: string } = {};
+    const lines = trimmed.split(/\r?\n/);
+    let currentSectionId = "";
+    let insideContent = false;
+    let contentLines: string[] = [];
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      // Check for chapter title line, e.g. "1. CAPÍTULO: Resumo de Reparação..."
+      const chapMatch = line.match(/^\s*(\d+)\.\s+CAPÍTULO:\s+(.*)$/i);
+      if (chapMatch) {
+        // If we were already in a section, save it before starting a new one
+        if (currentSectionId && contentLines.length > 0) {
+          const cleanContent = contentLines.map(cl => {
+            if (cl.startsWith("   ")) return cl.substring(3);
+            return cl.trim();
+          }).join("\n").trim();
+          if (cleanContent) {
+            reflections[currentSectionId] = cleanContent;
+          }
+        }
+
+        const title = chapMatch[2].trim();
+        const found = EIGHTH_STEP_SECTIONS.find(s => s.title.toLowerCase() === title.toLowerCase());
+        if (found) {
+          currentSectionId = found.id;
+        } else {
+          const idx = parseInt(chapMatch[1]) - 1;
+          const foundAlternative = EIGHTH_STEP_SECTIONS[idx];
+          if (foundAlternative) {
+            currentSectionId = foundAlternative.id;
+          }
+        }
+        insideContent = false;
+        contentLines = [];
+        continue;
+      }
+
+      if (currentSectionId) {
+        if (line.includes("--------------------------------------------")) {
+          if (!insideContent) {
+            insideContent = true;
+          } else {
+            // Ending delimiter
+            insideContent = false;
+            const cleanContent = contentLines.map(cl => {
+              if (cl.startsWith("   ")) return cl.substring(3);
+              return cl.trim();
+            }).join("\n").trim();
+            if (cleanContent) {
+              reflections[currentSectionId] = cleanContent;
+            }
+            currentSectionId = "";
+            contentLines = [];
+          }
+          continue;
+        }
+
+        if (insideContent) {
+          contentLines.push(line);
+        }
+      }
+    }
+
+    // Capture the last one if block wasn't closed properly
+    if (currentSectionId && contentLines.length > 0) {
+      const cleanContent = contentLines.map(cl => {
+        if (cl.startsWith("   ")) return cl.substring(3);
+        return cl.trim();
+      }).join("\n").trim();
+      if (cleanContent) {
+        reflections[currentSectionId] = cleanContent;
+      }
+    }
+
+    if (Object.keys(reflections).length > 0) {
+      parsedData.reflections = reflections;
+    }
+  }
+
+  // Check if it's the inventory/relations report
+  if (trimmed.includes("RELAÇÃO DE REPARAÇÕES")) {
+    const inventory: any[] = [];
+    // Split by the pattern: any number of lines followed by a line starting with a number and ". PESSOA: "
+    const sections = trimmed.split(/\r?\n(?=\s*\d+\.\s+PESSOA:)/);
+
+    sections.forEach((chunk, sIdx) => {
+      const lines = chunk.split(/\r?\n/);
+      let person = "";
+      let harmType = "emotional";
+      let damageDescription = "";
+      let willingnessLevel = 3;
+      let status = "pendente";
+      let notes = "";
+      let dateCreated = new Date().toLocaleDateString('pt-BR');
+
+      lines.forEach(line => {
+        const lowerLine = line.toLowerCase();
+        
+        // Match name
+        const personMatch = line.match(/^\s*\d*\.?\s*PESSOA:\s*(.*)$/i);
+        if (personMatch) {
+          person = personMatch[1].trim();
+        } else if (lowerLine.includes("categoria do dano:")) {
+          const val = line.split(/categoria do dano:/i)[1]?.trim().toUpperCase() || "";
+          if (val.includes("EMOCIONAL")) harmType = "emotional";
+          else if (val.includes("MENTAL")) harmType = "mental";
+          else if (val.includes("ESPIRITUAL")) harmType = "spiritual";
+          else if (val.includes("FÍSICO") || val.includes("FINANCEIRO") || val.includes("PHYSICAL")) harmType = "physical";
+          else if (val.includes("VÁRIOS") || val.includes("MISTO")) harmType = "various";
+        } else if (lowerLine.includes("descrição do dano:")) {
+          const val = line.split(/descrição do dano:/i)[1]?.trim() || "";
+          if (val !== "Não informada") {
+            damageDescription = val;
+          }
+        } else if (lowerLine.includes("nível de disposição:")) {
+          const val = line.split(/nível de disposição:/i)[1]?.trim() || "";
+          const match = val.match(/\((\d+)\/5\)/);
+          if (match) {
+            willingnessLevel = parseInt(match[1]);
+          } else {
+            const stars = (val.match(/★/g) || []).length;
+            if (stars > 0) willingnessLevel = stars;
+          }
+        } else if (lowerLine.includes("status da disposição:") || lowerLine.includes("situação:")) {
+          const val = line.split(/status da disposição:|situação:/i)[1]?.trim().toUpperCase() || "";
+          if (val.includes("REPARADO")) status = "reparado";
+          else if (val.includes("DISPOSTO") || val.includes("PARCIAL")) status = "parcial";
+          else if (val.includes("ESBOÇADO") || val.includes("PROGRESSO") || val.includes("PLAN")) status = "em_progresso";
+          else status = "pendente";
+        } else if (lowerLine.includes("notas de ação:")) {
+          notes = line.split(/notas de ação:/i)[1]?.trim() || "";
+        } else if (lowerLine.includes("data de inclusão:")) {
+          dateCreated = line.split(/data de inclusão:/i)[1]?.trim() || new Date().toLocaleDateString('pt-BR');
+        }
+      });
+
+      if (person) {
+        inventory.push({
+          id: `item-${Date.now()}-${sIdx}-${Math.random().toString(36).substring(2, 6)}`,
+          person,
+          harmType,
+          damageDescription,
+          willingnessLevel,
+          status,
+          notes,
+          dateCreated
+        });
+      }
+    });
+
+    if (inventory.length > 0) {
+      parsedData.inventory = inventory;
+    }
+  }
+
+  if (parsedData.reflections || parsedData.inventory) {
+    return parsedData;
+  }
+
+  throw new Error("Formato não reconhecido como JSON ou Relatório de Estudo compatível.");
+}
+
 export default function App() {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [viewMode, setViewMode] = useState<'guided' | 'continuous'>('guided');
@@ -100,20 +310,14 @@ export default function App() {
     reader.onload = (event) => {
       const text = (event.target?.result as string) || "";
       try {
-        // Detect human-readable report instead of actual backup
-        if (text.includes("=====") || text.includes("CADERNO DE REFLEXÕES") || text.includes("RELAÇÃO DE REPARAÇÕES") || text.startsWith("=")) {
-          alert("⚠️ ARQUIVO INCORRETO DETECTADO:\n\nVocê selecionou um Relatório Físico (.txt) para leitura e impressão humana!\n\nEste arquivo formatado (que possui as linhas '======') não pode ser reimportado pelo sistema como dados de navegação.\n\nPara restaurar as suas informações, selecione o arquivo de backup oficial com extensão '.json' (gerado no botão 'Baixar Arquivo de Backup (.json)').");
-          return;
-        }
-
-        const parsed = JSON.parse(text);
+        const parsed = parseAnyInput(text);
+        const isFromTextReport = !text.trim().startsWith("{");
         
-        if (!parsed || (parsed.app !== "aa_step8_study" && !parsed.inventory && !parsed.reflections)) {
-          alert("Arquivo selecionado não é um backup compatível com o Oitavo Passo.");
-          return;
+        let confirmMsg = "Deseja mesmo importar este backup? Seus dados atuais e respostas neste dispositivo serão substituídos de forma definitiva.";
+        if (isFromTextReport) {
+          confirmMsg = "💡 IDENTIFICAMOS UM RELATÓRIO EM TEXTO (.TXT)!\n\nConseguimos processar e recuperar seus dados diretamente deste arquivo de leitura física.\n\nDeseja mesmo importar estes dados? Seus registros e respostas atuais no navegador serão totalmente substituídos.";
         }
 
-        const confirmMsg = "Deseja mesmo importar este backup? Seus dados atuais e respostas neste dispositivo serão substituídos de forma definitiva.";
         if (window.confirm(confirmMsg)) {
           if (parsed.inventory) localStorage.setItem('aa_step8_inventory', JSON.stringify(parsed.inventory));
           if (parsed.reflections) localStorage.setItem('aa_step8_reflections', JSON.stringify(parsed.reflections));
@@ -122,17 +326,18 @@ export default function App() {
             setBookmarks(parsed.bookmarks);
           }
           setImportTrigger(prev => prev + 1);
-          alert("Backup importado com total sucesso! Seus dados e caderno de partilhas foram carregados.");
+          
+          if (isFromTextReport) {
+            alert("✅ CADERNO E RELATÓRIO EXTRAÍDOS COM SUCESSO!\n\nSeus dados foram recuperados a partir do relatório de texto. Seus registros anteriores e diários já estão carregados no painel!");
+          } else {
+            alert("✅ IMPORTAÇÃO REALIZADA COM ÊXITO!\n\nSeu arquivo de backup foi restaurado com sucesso neste dispositivo. Todos os seus registros da Planilha de Reparações e as respostas do Diário estão prontos!");
+          }
           setShowBackupModal(false);
         }
       } catch (err: any) {
-        console.error(err);
+        console.warn("Expected backup import syntax parse error handled gracefully:", err);
         const errMsg = err?.message || "";
-        if (text.includes("=====") || text.startsWith("=") || errMsg.includes("Unexpected token") || !text.trim().startsWith("{")) {
-          alert("⚠️ ERRO DE COMPATIBILIDADE:\n\nO arquivo selecionado não contém dados em formato JSON válido.\n\nParece que você tentou carregar o relatório de texto (.txt) exportado para partilha com padrinho/madrinha. Para restaurar ou migrar seus dados, utilize o arquivo de backup correto que possui extensão '.json'.");
-        } else {
-          alert(`Ocorreu um erro ao carregar ou analisar o arquivo JSON de backup: ${errMsg}`);
-        }
+        alert(`⚠️ ARQUIVO INCOMPATÍVEL:\n\nNão foi possível ler as informações deste arquivo.\n\nCertifique-se de selecionar o arquivo '.json' de backup oficial ou o arquivo de relatório '.txt' exportado por este aplicativo.`);
       }
     };
     reader.readAsText(file);
@@ -147,26 +352,19 @@ export default function App() {
     }
 
     try {
-      // Detect human-readable report instead of actual backup code
-      if (cleaned.includes("=====") || cleaned.includes("CADERNO DE REFLEXÕES") || cleaned.includes("RELAÇÃO DE REPARAÇÕES") || cleaned.startsWith("=")) {
-        alert("⚠️ TEXTO INCORRETO DETECTADO:\n\nVocê colou o Relatório Formatado de Leitura (que contém os divisores '======')!\n\nEste texto serve apenas para ler, imprimir ou partilhar com seu padrinho/madrinha. Ele não pode ser reimportado pelo sistema como dados ativos.\n\nPara fazer a sincronização, use o arquivo original de backup (.json) no método A ou cole o 'Código de Backup (Texto)' codificado corretos.");
-        return;
+      const parsed = parseAnyInput(cleaned);
+      const isFromTextReport = !cleaned.startsWith("{") && !(() => {
+        try {
+          const decoded = decodeURIComponent(escape(atob(cleaned)));
+          return decoded.startsWith("{");
+        } catch(e) { return false; }
+      })();
+
+      let confirmMsg = "Deseja mesmo restaurar este backup por código? Todas os dados atuais no seu navegador serão sobrescritos.";
+      if (isFromTextReport) {
+        confirmMsg = "💡 IDENTIFICAMOS UM RELATÓRIO EM TEXTO COPIADO!\n\nConseguimos processar e extrair seus dados do texto colado.\n\nDeseja restaurar esse progresso substituindo os registros atuais do seu navegador?";
       }
 
-      let parsedString = '';
-      if (cleaned.startsWith('{')) {
-        parsedString = cleaned;
-      } else {
-        parsedString = decodeURIComponent(escape(atob(cleaned)));
-      }
-
-      const parsed = JSON.parse(parsedString);
-      if (!parsed || (parsed.app !== "aa_step8_study" && !parsed.inventory && !parsed.reflections)) {
-        alert("O código colado não representa uma chave de backup compatível com este estudo.");
-        return;
-      }
-
-      const confirmMsg = "Deseja mesmo restaurar este backup por código? Todas os dados atuais no seu navegador serão sobrescritos.";
       if (window.confirm(confirmMsg)) {
         if (parsed.inventory) localStorage.setItem('aa_step8_inventory', JSON.stringify(parsed.inventory));
         if (parsed.reflections) localStorage.setItem('aa_step8_reflections', JSON.stringify(parsed.reflections));
@@ -176,17 +374,17 @@ export default function App() {
         }
         setImportTrigger(prev => prev + 1);
         setBackupTextarea('');
-        alert("Lista e diário restaurados com sucesso a partir do código!");
+        
+        if (isFromTextReport) {
+          alert("✅ CADERNO E RELATÓRIO EXTRAÍDOS COM SUCESSO!\n\nSeus dados foram recuperados a partir do relatório de texto. Seus registros anteriores e diários já estão carregados no painel!");
+        } else {
+          alert("✅ IMPORTAÇÃO REALIZADA COM ÊXITO!\n\nSeu progresso da Planilha de Reparações e as partilhas do Diário foram importados com sucesso a partir do código!");
+        }
         setShowBackupModal(false);
       }
     } catch (e: any) {
-      console.error(e);
-      const errMsg = e?.message || "";
-      if (cleaned.includes("=====") || cleaned.startsWith("=") || errMsg.includes("Unexpected token") || !cleaned.startsWith("{")) {
-        alert("⚠️ ERRO DE COMPATIBILIDADE:\n\nO código ou texto colado não representa uma chave de backup codificada compatível.\n\nParece que você colou o relatório formatado para partilha humana (que contém divisores '======'). Esse relatório serve para ler e imprimir. \n\nPara fazer a restauração, copie o código compactado gerado através do botão 'Copiar Código de Backup (Texto)'.");
-      } else {
-        alert(`O código fornecido parece inválido: ${errMsg}. Certifique-se de copiar o texto por completo.`);
-      }
+      console.warn("Expected raw text import parse error handled gracefully:", e);
+      alert("⚠️ CÓDIGO OU TEXTO INCOMPATÍVEL:\n\nO texto colado não pôde ser interpretado. Certifique-se de que copiou o código de backup ou o relatório formatado de forma completa e tente novamente.");
     }
   };
 
