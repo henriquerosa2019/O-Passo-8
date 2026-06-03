@@ -1,0 +1,344 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --navy: #0F2860;
+  --navy-light: #1A3E8B;
+  --gold: #C8971A;
+  --gold-light: #E6B53C;
+  --cream: #F8F5EE;
+  --paper: #E7E3DA;
+  --text: #2A2A35;
+  --white: #FFFFFF;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--text);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  margin: 0;
+  padding: 15px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient container for study session */
+.study-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+  background: var(--cream);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 30px);
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+/* Dark theme modifiers */
+.dark-theme {
+  --cream: #18181A;
+  --paper: #0F0F10;
+  --text: #E4E4E7;
+  --white: #202023;
+  --navy: #0A1C40;
+  --navy-light: #122C66;
+  --gold: #E6B53C;
+  --gold-light: #F2D279;
+}
+
+.dark-theme body {
+  background-color: var(--paper);
+  color: var(--text);
+}
+
+.dark-theme .study-container {
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* Royal Header with gold border */
+.royal-header {
+  background: var(--navy);
+  color: white;
+  padding: 35px 30px;
+  text-align: center;
+  border-bottom: 5px solid var(--gold);
+  position: relative;
+}
+
+.group-tag {
+  display: inline-block;
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+.royal-header h1 {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.royal-header .step-subtitle {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-style: italic;
+  max-width: 750px;
+  margin: 0 auto;
+  line-height: 1.6;
+  color: var(--cream);
+  opacity: 0.95;
+}
+
+/* Reading Progress Bar elements */
+.progress-container {
+  height: 6px;
+  background-color: rgba(0, 0, 0, 0.1);
+  width: 100%;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+  transition: width 0.3s ease-in-out;
+}
+
+/* Horizontal controls panel (Study Bar) */
+.study-bar {
+  background-color: var(--white);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  padding: 12px 20px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.study-bar-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chapter-selector {
+  background-color: var(--cream);
+  border: 1px solid rgba(0,0,0,0.1);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.chapter-selector:focus {
+  border-color: var(--navy);
+}
+
+.page-indicator {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  opacity: 0.8;
+  background-color: var(--cream);
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.toggle-view-btn {
+  background-color: var(--navy);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.toggle-view-btn:hover {
+  background-color: var(--navy-light);
+}
+
+.toggle-view-btn:active {
+  transform: scale(0.97);
+}
+
+.timer-panel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--cream);
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.timer-panel .timer-icon {
+  color: var(--gold);
+}
+
+.timer-panel .timer-time {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Content Area styling */
+.content-area {
+  padding: 30px;
+  flex-grow: 1;
+}
+
+/* Continuous scrolled text element (Book View) */
+.continuous-book-view {
+  background: var(--white);
+  border: 1px solid rgba(0,0,0,0.05);
+  border-radius: 12px;
+  padding: 35px;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.continuous-section {
+  position: relative;
+  margin-bottom: 45px;
+  padding-bottom: 35px;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
+}
+
+.continuous-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.divider-separator {
+  text-align: center;
+  color: var(--gold);
+  font-size: 14px;
+  margin: 25px 0;
+  opacity: 0.6;
+}
+
+/* Nav Controls Area */
+.nav-controls {
+  padding: 15px 30px;
+  background-color: var(--white);
+  border-top: 1px solid rgba(0,0,0,0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-btn {
+  background-color: var-[#0F2860];
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Keyboard tips footer component style */
+.keyboard-tips {
+  background-color: var(--cream);
+  padding: 10px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text);
+  opacity: 0.7;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+
+/* Full Royal Footer representing standard steps templates */
+.royal-footer {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+  font-size: 12px;
+  border-top: 4px solid var(--gold);
+}
+
+.royal-footer .footer-tagline {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-style: italic;
+  color: var(--gold-light);
+  margin-bottom: 10px;
+}
+
+.royal-footer .step-citation {
+  font-size: 10px;
+  opacity: 0.7;
+  margin-top: 10px;
+  letter-spacing: 0.5px;
+}
+
+.royal-footer .co-workers {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-top: 15px;
+  opacity: 0.8;
+  font-size: 11px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--navy);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--navy-light);
+}
+
