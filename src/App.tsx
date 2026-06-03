@@ -98,8 +98,14 @@ export default function App() {
 
     const reader = new FileReader();
     reader.onload = (event) => {
+      const text = (event.target?.result as string) || "";
       try {
-        const text = event.target?.result as string;
+        // Detect human-readable report instead of actual backup
+        if (text.includes("=====") || text.includes("CADERNO DE REFLEXÕES") || text.includes("RELAÇÃO DE REPARAÇÕES") || text.startsWith("=")) {
+          alert("⚠️ ARQUIVO INCORRETO DETECTADO:\n\nVocê selecionou um Relatório Físico (.txt) para leitura e impressão humana!\n\nEste arquivo formatado (que possui as linhas '======') não pode ser reimportado pelo sistema como dados de navegação.\n\nPara restaurar as suas informações, selecione o arquivo de backup oficial com extensão '.json' (gerado no botão 'Baixar Arquivo de Backup (.json)').");
+          return;
+        }
+
         const parsed = JSON.parse(text);
         
         if (!parsed || (parsed.app !== "aa_step8_study" && !parsed.inventory && !parsed.reflections)) {
@@ -119,9 +125,14 @@ export default function App() {
           alert("Backup importado com total sucesso! Seus dados e caderno de partilhas foram carregados.");
           setShowBackupModal(false);
         }
-      } catch (err) {
+      } catch (err: any) {
         console.error(err);
-        alert("Ocorreu um erro ao carregar ou analisar o arquivo JSON de backup.");
+        const errMsg = err?.message || "";
+        if (text.includes("=====") || text.startsWith("=") || errMsg.includes("Unexpected token") || !text.trim().startsWith("{")) {
+          alert("⚠️ ERRO DE COMPATIBILIDADE:\n\nO arquivo selecionado não contém dados em formato JSON válido.\n\nParece que você tentou carregar o relatório de texto (.txt) exportado para partilha com padrinho/madrinha. Para restaurar ou migrar seus dados, utilize o arquivo de backup correto que possui extensão '.json'.");
+        } else {
+          alert(`Ocorreu um erro ao carregar ou analisar o arquivo JSON de backup: ${errMsg}`);
+        }
       }
     };
     reader.readAsText(file);
@@ -129,15 +140,20 @@ export default function App() {
   };
 
   const handleImportRawText = () => {
-    if (!backupTextarea.trim()) {
+    const cleaned = backupTextarea.trim();
+    if (!cleaned) {
       alert("Por favor, cole um código de backup válido primeiro.");
       return;
     }
 
     try {
+      // Detect human-readable report instead of actual backup code
+      if (cleaned.includes("=====") || cleaned.includes("CADERNO DE REFLEXÕES") || cleaned.includes("RELAÇÃO DE REPARAÇÕES") || cleaned.startsWith("=")) {
+        alert("⚠️ TEXTO INCORRETO DETECTADO:\n\nVocê colou o Relatório Formatado de Leitura (que contém os divisores '======')!\n\nEste texto serve apenas para ler, imprimir ou partilhar com seu padrinho/madrinha. Ele não pode ser reimportado pelo sistema como dados ativos.\n\nPara fazer a sincronização, use o arquivo original de backup (.json) no método A ou cole o 'Código de Backup (Texto)' codificado corretos.");
+        return;
+      }
+
       let parsedString = '';
-      const cleaned = backupTextarea.trim();
-      
       if (cleaned.startsWith('{')) {
         parsedString = cleaned;
       } else {
@@ -163,9 +179,14 @@ export default function App() {
         alert("Lista e diário restaurados com sucesso a partir do código!");
         setShowBackupModal(false);
       }
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
-      alert("O código fornecido parece inválido. Certifique-se de copiar o texto por completo.");
+      const errMsg = e?.message || "";
+      if (cleaned.includes("=====") || cleaned.startsWith("=") || errMsg.includes("Unexpected token") || !cleaned.startsWith("{")) {
+        alert("⚠️ ERRO DE COMPATIBILIDADE:\n\nO código ou texto colado não representa uma chave de backup codificada compatível.\n\nParece que você colou o relatório formatado para partilha humana (que contém divisores '======'). Esse relatório serve para ler e imprimir. \n\nPara fazer a restauração, copie o código compactado gerado através do botão 'Copiar Código de Backup (Texto)'.");
+      } else {
+        alert(`O código fornecido parece inválido: ${errMsg}. Certifique-se de copiar o texto por completo.`);
+      }
     }
   };
 
@@ -729,7 +750,7 @@ export default function App() {
                       <input 
                         id="backup-file-upload"
                         type="file" 
-                        accept=".json"
+                        accept=".json,application/json,text/plain"
                         onChange={handleImportBackupFile}
                         className="hidden"
                       />
