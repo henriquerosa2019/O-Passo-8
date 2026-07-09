@@ -21,7 +21,7 @@ export default function StudyNotebook({ activeSection, sections }: StudyNotebook
 
   // Load all reflections from localStorage
   useEffect(() => {
-    const saved = localStorage.getItem('aa_step8_reflections');
+    const saved = localStorage.getItem('aa_tradition8_reflections');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -40,7 +40,7 @@ export default function StudyNotebook({ activeSection, sections }: StudyNotebook
   const handleSaveNote = (textToSave: string) => {
     const updated = { ...allNotes, [activeSection.id]: textToSave };
     setAllNotes(updated);
-    localStorage.setItem('aa_step8_reflections', JSON.stringify(updated));
+    localStorage.setItem('aa_tradition8_reflections', JSON.stringify(updated));
     setIsSaved(true);
     setTimeout(() => {
       setIsSaved(false);
@@ -60,7 +60,7 @@ export default function StudyNotebook({ activeSection, sections }: StudyNotebook
       const updated = { ...allNotes };
       delete updated[activeSection.id];
       setAllNotes(updated);
-      localStorage.setItem('aa_step8_reflections', JSON.stringify(updated));
+      localStorage.setItem('aa_tradition8_reflections', JSON.stringify(updated));
     }
   };
 
@@ -72,7 +72,7 @@ export default function StudyNotebook({ activeSection, sections }: StudyNotebook
     }
 
     let report = `==================================================\n`;
-    report += `    CADERNO DE REFLEXÕES — MEU OITAVO PASSO AA\n`;
+    report += `    CADERNO DE REFLEXÕES — MINHA OITAVA TRADIÇÃO AA\n`;
     report += `    Grupo de Estudo AA On Line — Dia 03/06/2026\n`;
     report += `    Páginas respondidas: ${savedCount} de ${sections.length}\n`;
     report += `    Gerado em: ${new Date().toLocaleDateString('pt-BR')}\n`;
@@ -94,7 +94,7 @@ export default function StudyNotebook({ activeSection, sections }: StudyNotebook
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `AA_Estudo_Oitavo_Passo_Reflexoes_${Date.now()}.txt`;
+    link.download = `AA_Estudo_Oitava_Tradicao_Reflexoes_${Date.now()}.txt`;
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -188,7 +188,7 @@ export default function StudyNotebook({ activeSection, sections }: StudyNotebook
         <div className="fixed inset-0 z-50 bg-[#00000030] backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-[#FAF8F5] border border-stone-300 w-full max-w-2xl rounded-xl shadow-lg flex flex-col max-h-[85vh]">
             <div className="p-4 border-b border-stone-200 bg-[#0F2860] text-white flex items-center justify-between rounded-t-xl">
-              <h4 className="font-serif font-bold text-lg">Meu Diário de Estudo Completo (Oitavo Passo)</h4>
+              <h4 className="font-serif font-bold text-lg">Meu Diário de Estudo Completo (Oitava Tradição)</h4>
               <button 
                 onClick={() => setShowAllNotes(false)}
                 className="text-white bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded text-xs font-bold cursor-pointer transition-colors"

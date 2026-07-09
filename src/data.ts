@@ -5,210 +5,216 @@
 
 import { StudySection } from './types';
 
-export const EIGHTH_STEP_SECTIONS: StudySection[] = [
+export const TRADITION_EIGHT_SECTIONS: StudySection[] = [
   {
-    id: "step8-sec1",
-    title: "Oitavo Passo — Introdução e Resumo Coletivo",
-    subtitle: "A Transição para a Esfera das Relações Pessoais",
+    id: "trad8-sec1",
+    title: "Oitava Tradição — Introdução e Não-Profissionalismo",
+    subtitle: "Dinheiro e Espiritualidade Não se Misturam",
     paragraphs: [
-      "“Fizemos uma relação de todas as pessoas que tínhamos prejudicado e nos dispusemos a reparar os danos a elas causados.”",
-      "Este e os próximos dois passos tratam das relações pessoais. Aprender a viver com os outros é uma aventura fascinante. Os obstáculos; relutância em perdoar; a não admissão dos males feitos aos outros; o esquecimento propositado. A necessidade de uma revisão exaustiva do passado. O discernimento cada vez mais profundo resulta da minuciosidade. O tipo de dano feito aos outros. Evitando os julgamentos extremos. Adotando o ponto de vista objetivo. O Oitavo Passo é o começo do fim do isolamento."
+      "“Alcoólicos Anônimos deverá manter-se sempre não-profissional, embora nossos centros de serviço possam contratar funcionários especializados.”",
+      "Alcoólicos Anônimos jamais terá uma classe profissional. O antigo ditado, “O que vos foi dado de graça, de graça deveis dar”, tornou-se plenamente compreensível para nós. Descobrimos que, no nível do profissionalismo, dinheiro e espiritualidade não se misturam. Quase nenhuma recuperação do alcoolismo foi conseguida através dos tempos pelos melhores profissionais, quer médicos quer religiosos. Não desacreditamos do profissionalismo em outros campos, mas reconhecemos o fato de que no nosso caso ele não funciona. Sempre que tentamos profissionalizar o Décimo Segundo Passo, o resultado foi um só: nosso objetivo único foi fraudado."
     ],
-    highlightQuote: "O Oitavo Passo é o começo do fim do isolamento.",
+    highlightQuote: "Descobrimos que, no nível do profissionalismo, dinheiro e espiritualidade não se misturam.",
     keyTakeaways: [
-      "Começo da transição para o convívio saudável com o próximo.",
-      "Vencer obstáculos cruciais como o ressentimento e o orgulho egoísta.",
-      "Importância da exatidão e minuciosidade na busca retrospectiva."
+      "O Décimo Segundo Passo deve sempre ser gratuito e de coração para coração.",
+      "O profissionalismo não funciona para a recuperação direta do alcoólico.",
+      "Misturar fins financeiros com a mensagem espiritual frauda o objetivo único de A.A."
     ],
-    reflectionPrompt: "Reflita sobre como o isolamento moral e social tem agido silenciosamente em sua vida."
+    reflectionPrompt: "Como você percebe a diferença entre ajuda espiritual gratuita e ajuda profissional em sua recuperação?"
   },
   {
-    id: "step8-sec2",
-    title: "As Três Diferentes Fases das Relações",
-    subtitle: "Do Passado ao Futuro das Parcerias Humanas",
+    id: "trad8-sec2",
+    title: "O Pregador Remunerado",
+    subtitle: "A Recusa em Ouvir Mensagens Pagas",
     paragraphs: [
-      "“Fizemos uma relação de todas as pessoas a quem tínhamos prejudicado e nos dispusemos a reparar os danos a elas causados.”",
-      "Os Oitavo e Nono Passos se preocupam com as relações pessoais.",
-      "Primeiro, olhamos para o passado e tentamos descobrir onde erramos; então, fazemos uma enérgica tentativa de reparar os danos que tenhamos causado; e, em terceiro lugar, havendo desta forma limpado o entulho do passado, consideramos de que modo, com o novo conhecimento de nós mesmos, poderemos desenvolver as melhores relações possíveis com todas as pessoas que conhecemos."
+      "Os alcoólicos simplesmente negam-se a dar ouvidos a um pregador do Décimo Segundo Passo remunerado. Quase que de começo, tivemos certeza de que um trabalho cara-a-cara junto do alcoólico que sofre só poderia ser baseado no desejo de ajudar e ser ajudado. Quando um A.A. recebe dinheiro para falar, seja numa reunião, seja especificamente para um recém-chegado, o resultado pode ser muito mau para ele também. O motivo financeiro compromete-o e a tudo aquilo que ele faz e diz. O fato foi sempre tão evidente que muitos poucos AAs chegaram a trabalhar no Décimo Segundo Passo por dinheiro."
     ],
-    highlightQuote: "Havendo limpado o entulho do passado, consideramos de que modo desenvolver as melhores relações possíveis.",
+    highlightQuote: "O motivo financeiro compromete-o e a tudo aquilo que ele faz e diz.",
     keyTakeaways: [
-      "Fase 1: Reconhecimento honesto do passado (Onde erramos).",
-      "Fase 2: Ação vigorosa e ativa (Reparar danos).",
-      "Fase 3: Novos padrões de conduta e conduta saudável com o semelhante."
+      "A eficácia da mensagem de A.A. reside no desinteresse comercial e altruísmo mútuo.",
+      "O recebimento de valores para falar ou apadrinhar corrompe a motivação do transmissor.",
+      "O trabalho cara-a-cara com o alcoólico baseia-se exclusivamente no desejo de ajudar e ser ajudado."
     ],
-    reflectionPrompt: "Das três fases, qual desperta maior resistência em seu íntimo hoje?"
+    reflectionPrompt: "Em sua opinião, por que o motivo financeiro enfraquece a confiança de um alcoólico que está chegando?"
   },
   {
-    id: "step8-sec3",
-    title: "Uma Incumbência Difícil, mas Fascinante",
-    subtitle: "A Busca por Paz, Companheirismo e Fraternidade",
+    id: "trad8-sec3",
+    title: "A Controvérsia do Serviço Pago",
+    subtitle: "Ataques às Funções de Apoio",
     paragraphs: [
-      "Eis uma incumbência difícil. É uma tarefa que poderemos realizar com crescente habilidade, sem contudo jamais concluí-la. Aprender a viver em paz, companheirismo e fraternidade com qualquer homem e mulher, é uma aventura comovente e fascinante. Todo AA acabou descobrindo que pouco pode progredir nesta nova aventura de viver sem antes voltar atrás e fazer, realmente, um exame acurado e impiedoso dos destroços humanos que por ventura tenha deixado em seu passado."
+      "A despeito desta certeza, é contudo verdadeiro que poucos assuntos foram causa de mais controvérsias dentro de nossa Irmandade do que o profissionalismo. Funcionários de limpeza varrendo o chão, cozinheiros fritando bolinhos, secretárias em seus escritórios, autores escrevendo livros; vimos todos eles serem duramente atacados opor estarem, segundo os seus críticos, “ganhando dinheiro à custa de A.A.” Ignorando que tais tarefas não pertenciam em absoluto ao serviço do Décimo Segundo Passo, os críticos tachavam de profissionais esses nossos trabalhadores que amiúde executavam serviços que ninguém mais podia ou queria fazer."
     ],
-    highlightQuote: "Aprender a viver em paz, companheirismo e fraternidade com qualquer homem e mulher, é uma aventura comovente e fascinante.",
+    highlightQuote: "Vimos todos eles serem duramente atacados opor estarem, segundo os seus críticos, “ganhando dinheiro à custa de A.A.”",
     keyTakeaways: [
-      "Nossas relações saudáveis são um aprendizado ininterrupto.",
-      "O retrocesso objetivo e honesto é um requisito obrigatório para a verdadeira maturação espiritual."
+      "Controvérsias históricas em relação a qualquer pagamento em A.A.",
+      "Diferença crucial entre tarefas operacionais de apoio e a transmissão espiritual da mensagem.",
+      "Injustiça em atacar servidores por exercerem trabalhos necessários que voluntários evitam."
     ],
-    reflectionPrompt: "O que você sente ao encarar o conceito de examinar de maneira 'impiedosa' seus destroços do passado?"
+    reflectionPrompt: "Você já testemunhou críticas em relação a pagamentos por serviços de apoio estrutural?"
   },
   {
-    id: "step8-sec4",
-    title: "A Reabertura das Feridas Emocionais",
-    subtitle: "O Resgate com Boa Vontade para a Diminuição da Dor",
+    id: "trad8-sec4",
+    title: "A Ira Contra Atividades Externas",
+    subtitle: "Empregos na Área do Alcoolismo",
     paragraphs: [
-      "Até certo ponto, tal exame já foi feito quando fez o inventário moral, mas agora chegou a hora em que deveria redobrar seus esforços para ver quantas pessoas feriu e de que forma. Esta reabertura das feridas emocionais, algumas velhas, outras talvez esquecidas e ainda outras, sangrentas e dolorosas, dará a impressão a primeira vista, de ser uma operação desnecessária e sem propósito. Mas se for reiniciada com boa vontade, então as grandes vantagens de assim proceder vão se revelando tão rapidamente que a dor irá diminuindo à medida que os obstáculos, um a um, forem desaparecendo."
+      "Iras ainda mais violentas foram despertadas quando membros de A.A. começaram a dirigir casas de repouso e fazendas para alcoólicos, quando alguns outros dentre eles se puseram a serviço de companhias, na qualidade de homens do departamento de pessoal encarregados do problema alcoólico nas indústrias, quando outros foram trabalhar como enfermeiros em pavilhões para alcoólicos, quando ainda outros finalmente adentraram o campo da educação alcoólica. Em todos esses casos, bem como em outros mais, alegou-se que o conhecimento e a experiência de A.A. estavam sendo vendidos a peso de ouro, de modo que todas as pessoas envolvidas não passavam de profissionais."
     ],
-    highlightQuote: "Se for reiniciada com boa vontade, a dor irá diminuindo à medida que os obstáculos forem desaparecendo.",
+    highlightQuote: "Alegou-se que o conhecimento e a experiência de A.A. estavam sendo vendidos a peso de ouro...",
     keyTakeaways: [
-      "Redobrar esforços para localizar o dano interpessoal específico.",
-      "A resistência inicial em revirar memórias incômodas dá espaço à paz se conduzida com boa vontade."
+      "A oposição interna à atuação de membros de A.A. em funções profissionais de combate ao alcoolismo.",
+      "Medos coletivos de que a experiência mística de A.A. estivesse sendo comercializada.",
+      "A falta inicial de distinção entre atuação profissional individual e as Tradições do grupo."
     ],
-    reflectionPrompt: "Que cicatriz emocional você ainda teme expor às luzes da verdade e da boa vontade?"
+    reflectionPrompt: "Você consideraria 'profissionalismo' se um membro de A.A. trabalhasse em uma clínica de recuperação?"
   },
   {
-    id: "step8-sec5",
-    title: "O Obstáculo do Perdão e a Defensiva",
-    subtitle: "Superando a Desculpa Divina das Falhas do Próximo",
+    id: "trad8-sec5",
+    title: "Traçando a Linha Divisória",
+    subtitle: "Superando o Medo pela Experiência",
     paragraphs: [
-      "Tais obstáculos, contudo, são muito reais. O primeiro é um dos mais difíceis, diz respeito ao perdão. Desde o momento em que examinamos um desentendimento com outra pessoa, nossas emoções se colocam na defensiva. Evitando encarar as ofensas que temos dirigido a outro, costumamos salientar, com ressentimento, as afrontas que ele nos tem feito. Isto acontece especialmente quando ele, de fato, tenha se comportado mal. Triunfalmente nos agarramos à sua má conduta como a desculpa perfeita para minimizar ou esquecer a nossa."
+      "No final, contudo, foi possível traçar uma linha divisória bem visível entre profissionalismo e não-profissionalismo. Ao concordarmos que o Décimo Segundo Passo não poderia ser vendido por dinheiro, agimos com grande sensatez. Mas, ao declararmos que a nossa Irmandade não podia contratar colaboradores remunerados e nenhum membro de A.A. podia tampouco levar nossos conhecimentos a outros campos, estávamos ouvindo as razões do medo, medo que hoje em dia se dissipou grandemente à luz da experiência."
     ],
-    highlightQuote: "Triunfalmente nos agarramos à má conduta do outro como a desculpa perfeita para minimizar ou esquecer a nossa.",
+    highlightQuote: "Ao concordarmos que o Décimo Segundo Passo não poderia ser vendido por dinheiro, agimos com grande sensatez.",
     keyTakeaways: [
-      "O ego utiliza as imperfeições alheias para ofuscar sua própria falha.",
-      "Ressentimento defensivo: a barreira que impede de nos reconciliarmos sinceramente."
+      "A distinção entre vender o 12º Passo (inadmissível) e contratar pessoal para manutenção básica (essencial).",
+      "O perigo de deixar que o medo excessivo crie regras proibitivas e engesse a Irmandade.",
+      "O amadurecimento coletivo dissipa os temores à medida que os resultados práticos surgem."
     ],
-    reflectionPrompt: "Quem você tem julgado exaustivamente para ocultar sua própria parcela de culpa na situação?"
+    reflectionPrompt: "Em quais áreas da sua vida o medo já paralisou decisões práticas que precisavam ser tomadas?"
   },
   {
-    id: "step8-sec6",
-    title: "Beberrões Rotos, Esfarrapados e Co-Sofredores",
-    subtitle: "A Compreensão Coletiva das Doenças da Alma",
+    id: "trad8-sec6",
+    title: "O Caso do Zelador e do Cozinheiro",
+    subtitle: "Tornar o Serviço Possível",
     paragraphs: [
-      "Devemos, a essa altura, nos deter imediatamente. Não faz sentido um autêntico beberrão roto, rir-se do esfarrapado. Lembremo-nos de que os alcoólicos não são os únicos afligidos por emoções doentias. Além do mais, geralmente é um fato que, quando bebíamos, nosso comportamento agravava os defeitos dos outros. Repetidamente abusamos da paciência de nossos melhores amigos a ponto de esgotá-los, e despertamos as piores reações naqueles que, desde o início, não gostaram de nós. Em muitos casos estamos, na realidade, em frente a co-sofredores, pessoas que tiveram suas desditas aumentadas pela nossa contribuição. Se estamos a ponto de pedir perdão para nós mesmos, por que não começar a perdoar a todos eles?"
+      "Tomemos o caso do encarregado da limpeza e do cozinheiro do clube. Desde que um clube vai entrar em funcionamento, ele terá de ser habitável e acolhedor. Experimentamos voluntários, que logo se desencantaram por Ter de varrer assoalhos e fazer café sete dias por semana. Aconteceu que eles simplesmente deixaram de aparecer. O que é ainda mais importante, um clube vazio não podia atender ao telefone, mas constituía-se num convite aberto a qualquer bêbado farrista que possuísse uma chave extra. Assim é que alguém tinha que cuidar do local durante todo o tempo. Se contratássemos um alcoólico, só lhe pagaríamos aquilo que iríamos pagar a um não-alcoólico para fazer o mesmo serviço. O emprego não era fazer serviços do Décimo Segundo Passo, e sim tornar possível tal serviço. Tratava-se pura e simplesmente de uma proposição de trabalho."
     ],
-    highlightQuote: "Se estamos a ponto de pedir perdão para nós mesmos, por que não começar a perdoar a todos eles?",
+    highlightQuote: "O emprego não era fazer serviços do Décimo Segundo Passo, e sim tornar possível tal serviço.",
     keyTakeaways: [
-      "Deixar de cobrar perfeição moral de quem conviveu com nossos exageros.",
-      "Enxergar os desafetos não como inimigos, mas sim como co-sofredores da mesma miséria emocional humana."
+      "O esgotamento natural dos voluntários em tarefas repetitivas e cansativas de manutenção diária.",
+      "A necessidade de vigilância e acolhimento constantes em instalações de A.A.",
+      "A contratação de funcionários como transação profissional comum para viabilizar as reuniões gratuitas."
     ],
-    reflectionPrompt: "Você consegue ver quem te feriu como um co-sofredor que também lida com suas próprias dores?"
+    reflectionPrompt: "Você já percebeu que, para o espiritual acontecer, uma estrutura física mínima precisa ser mantida com seriedade?"
   },
   {
-    id: "step8-sec7",
-    title: "A Conspiração do Medo com o Orgulho",
-    subtitle: "Vencendo a Resistência do Confronto Futuro",
+    id: "trad8-sec7",
+    title: "O Funcionamento de A.A.",
+    subtitle: "A Necessidade de Servidores Efetivos",
     paragraphs: [
-      "Ao fazer a relação das pessoas às quais prejudicamos, a maioria de nós depara com outro resistente obstáculo. Sofremos um choque bastante grave quando nos damos conta que estávamos preparando a admissão de nossa conduta desastrosa cara a cara perante aqueles que havíamos tratado mal. Já foi bastante embaraçoso, quando em confiança, havíamos admitido estas coisas perante Deus, nós mesmos e outro ser humano. Mas a perspectiva de chegar a visitar ou mesmo escrever às pessoas envolvidas, agora nos parecia difícil, sobretudo quando lembrávamos a desaprovação com que a maioria delas nos encarava. Também havia casos em que havíamos prejudicado certas pessoas que, felizmente, ainda desconheciam que haviam sido prejudicadas. Por que, lamentávamos, não esquecer o que se passou? Por que devemos de considerar até essas pessoas? Estas eram algumas das maneiras em que o medo conspirava com o orgulho para impedir que fizéssemos uma relação de todas as pessoas às quais tínhamos prejudicado."
+      "Nem poderia A.A. propriamente dito funcionar sem empregados efetivos. Nos escritórios da Fundação e das Intergrupais, não podíamos empregar não-alcoólicas como secretárias. Tínhamos que ter gente que conhecesse A.A. a fundo. Mas, tão logo fizemos as contratações, os ultraconservadores e medrosos começaram a bradar: “Profissionalismo!” Houve época em que o status desses nossos fiéis servidores tornou-se quase insuportável. Não se lhes pedia que falassem nas reuniões porque “estavam ganhando dinheiro à custa de A.A.” Por vezes cegaram a ser evitados por seus companheiros."
     ],
-    highlightQuote: "O medo conspira com o orgulho para nos impedir de fazer uma lista honesta e total.",
+    highlightQuote: "Tínhamos que ter gente que conhecesse A.A. a fundo.",
     keyTakeaways: [
-      "A perspectiva prática do Nono Passo cria pânico imaginável em nossa dignidade adoecida.",
-      "A falsa diplomacia do 'deixa pra lá' é apenas máscara para o orgulho e o terror da rejeição."
+      "A exigência de funcionários que compreendam profundamente a linguagem e a dor do alcoólico.",
+      "O preconceito e o sofrimento enfrentados pelos primeiros secretários pagos de A.A.",
+      "A incompreensão sobre o papel das secretárias institucionais por parte de membros rígidos."
     ],
-    reflectionPrompt: "De que maneira o medo de parecer humilhado impede que você encare as pessoas prejudicadas?"
+    reflectionPrompt: "Como evitar que o dogmatismo e a rigidez ideológica nos façam cometer injustiças com quem nos serve?"
   },
   {
-    id: "step8-sec8",
-    title: "A Ilusão da Auto-Suficiência Ofensiva",
-    subtitle: "Desmistificando o 'Só Prejudiquei a Mim Mesmo'",
+    id: "trad8-sec8",
+    title: "O Fardo de uma Secretária Diligente",
+    subtitle: "O Trabalho Cansativo que Não é Profissionalismo",
     paragraphs: [
-      "Alguns de nós, contudo, tropeçaram em um obstáculo bem diferente. Apegamo-nos à tese de que, quando bebíamos, nunca ferimos alguém, exceto nós mesmos. Nossas famílias não sofreram porque sempre pagamos as contas e raramente bebemos em casa. Nossos colegas de trabalho não foram prejudicados, porque geralmente comparecíamos ao trabalho. Nossa reputação não havia sofrido, porque estávamos certos de que poucos saiam de nossas bebedeiras e aqueles que sabiam nos asseguravam, às vezes, que uma boa farra, afinal de contas, não passava de uma falha de um bom sujeito. Que mal, portanto, havíamos cometido realmente. Certamente nada que não pudéssemos consertar com algumas desculpas banais.",
-      "É claro que esta atitude é o resultado final do esquecimento forçado. É uma atitude que só pode ser mudada por uma busca profunda e honesta de nossas motivações e ações."
+      "Até mesmo os mais condescendentes os descreviam como “um mal necessário”. Os comitês basearam-se em atitudes desse tipo para baixar-lhes os salários. Pensava-se que eles poderiam recuperar algo da sua virtude trabalhando para A.A. em troca de paga aviltante. Tais idéias perduraram durante muitos anos. Percebemos então que se uma secretária diligente fazia centenas de telefonemas por dia, ouvia as lamúrias de pelo menos vinte esposas desesperadas, providenciava hospitalização e atendimento para no mínimo dez recém-chegados e tratava com carinhosa diplomacia o beberrão irritado que se queixava do trabalho por ela executado e do alto salário que a ela se pagava, não podia por isso ser chamada de A.A. profissional. Ela não estava profissionalizando o Décimo Segundo Passo, apenas tornando-o possível. Estava ajudando a dar ao homem recém surgido diante da porta a oportunidade que ele merecia. Os comissários e assistentes voluntários podiam ser de grande valia, mas não se podia esperar que arcassem com aquele fardo dia após dia."
     ],
-    highlightQuote: "Esta atitude é o resultado final do esquecimento forçado. Só muda por uma busca profunda e honesta.",
+    highlightQuote: "Ela não estava profissionalizando o Décimo Segundo Passo, apenas tornando-o possível.",
     keyTakeaways: [
-      "O mito do 'bebedor inofensivo' que apenas prejudicou a si mesmo.",
-      "O esquecimento forçado atua ocultando os danos psíquicos causados pela nossa ausência interna ou irresponsabilidade crônica."
+      "A injustiça de propor salários baixos ('paga aviltante') sob o pretexto de purificação espiritual.",
+      "O trabalho hercúleo das secretárias de escritório de A.A. que excede qualquer função comum.",
+      "Reconhecimento de que a constância diária profissional é necessária para atender a todos."
     ],
-    reflectionPrompt: "Você já usou a justificativa materialista do 'sempre cumpri minhas obrigações' para negar que fustigou a paz alheia?"
+    reflectionPrompt: "O que você sente ao perceber o cansaço daqueles que dedicam sua vida profissional para que as portas de A.A. fiquem abertas?"
   },
   {
-    id: "step8-sec9",
-    title: "Danos Emocionais Profundos em Nós Mesmos",
-    subtitle: "O Subconsciente descolorido pelas Ocorrências do Passado",
+    id: "trad8-sec9",
+    title: "Na Fundação",
+    subtitle: "Literatura, Correspondência e Logística Global",
     paragraphs: [
-      "Embora em alguns casos não possamos fazer reparação alguma, e em outros o adiamento da ação seja preferível, deveríamos, contudo, fazer um exame acurado, real e exaustivo da maneira pela qual nossa via passada afetou as outras pessoas. Em muitas instâncias descobriremos que, mesmo que o dano causado aos outros não tenha sido grande, o dano emocional que causamos a nos mesmos foi enorme. Embora, às vezes, totalmente esquecidos, os conflitos emocionais que nos prejudicaram se ocultam e permanecem, em lugar profundo, abaixo do nível da consciência.",
-      "Essas ocorrências podem realmente Ter distorcido, de forma violenta, nossas emoções que, desde então, passaram a descolorar a nossa personalidade e alterar a nossa vida para pior."
+      "Na Fundação a mesma história se repete. Oito toneladas mensais de livros e literatura não são coisas que por si só possam empacotar-se e distribuir-se por todo o mundo. Malas inteiras de cartas abordando todos os problemas imagináveis, desde um esquimó de coração partido até dores de crescimento de milhares de grupos, têm de ser respondidas por gente que entenda. É preciso que se mantenham contatos certos com o mundo exterior. É preciso que se cuide das artérias vitais de A.A. Por isso contratamos o pessoal de A.A. Pagamo-lhes bem e eles fazem jus ao que ganham. Trata-se de secretárias profissionais, mas não de AAs profissionais."
     ],
-    highlightQuote: "Descobriremos que o dano emocional que causamos a nós mesmos foi enorme.",
+    highlightQuote: "Trata-se de secretárias profissionais, mas não de AAs profissionais.",
     keyTakeaways: [
-      "Prejudicar o outro gera choques emocionais inconscientes profundos em nós.",
-      "O auto-perdão e a integridade são essenciais para desfazer os nós psicológicos que travam o amadurecimento."
+      "A grandiosidade logística de gerenciar toneladas de literatura e correspondência mundial.",
+      "A importância de ter colaboradores dignamente remunerados para serviços cruciais.",
+      "O valor do profissionalismo técnico no gerenciamento das funções administrativas e globais de A.A."
     ],
-    reflectionPrompt: "Que traços de sua personalidade atual parecem 'descoloridos' ou distorcidos por ressentimentos guardados?"
+    reflectionPrompt: "Como você enxerga a relação entre dar o seu melhor profissionalmente e a dignidade salarial?"
   },
   {
-    id: "step8-sec10",
-    title: "A Busca pelas Nossas Dificuldades Básicas",
-    subtitle: "O Significado Satisfatório do Autoconhecimento Relações",
+    id: "trad8-sec10",
+    title: "O Medo de Exploração e os Furacões",
+    subtitle: "Tempestades Emocionais e Julgamentos Impiedosos",
     paragraphs: [
-      "Ainda que seja da maior importância o propósito de fazer reparação aos outros, é igualmente necessário que tiremos de um exame de nossas relações pessoais toda a informação possível sobre nós e nossas dificuldades fundamentais. Em vista de que as relações deficientes com outros seres humanos quase sempre foram a causa imediata de nossas mágoas, inclusive de nosso alcoolismo, nenhum campo de investigação poderia render resultados mais satisfatórios e valiosos do que este. A reflexão calma e ponderada sobre nossas relações pessoais pode aprofundar nosso conhecimento. Podemos ir muito além daquelas coisas superficiais que estavam erradas em nós, até ver essas falhas que eram básicas, falhas que, às vezes, eram responsáveis pela formação de nossa vida toda. A minuciosidade, descobrimos, nos recompensará - e nos recompensará bem."
+      "Talvez o coração de todo A.A. esconda o receio de que algum dia o nosso nome venha a ser explorado por alguém que realmente ganhe dinheiro com isso. A simples insinuação de tal coisa nunca deixou de provocar um furacão, e constatamos que os furacões primam por destroçar com igual impiedade tantos os justos como os injustos. Os furacões jamais são razoáveis."
     ],
-    highlightQuote: "Relações deficientes com outros seres humanos quase sempre foram a causa imediata de nossas mágoas...",
+    highlightQuote: "Os furacões primam por destroçar com igual impiedade tantos os justos como os injustos. Os furacões jamais são razoáveis.",
     keyTakeaways: [
-      "As desavenças humanas foram as principais sementes do ressentimento e da fuga.",
-      "Ir além das falhas superficiais e desvendar os desvios de instinto que moldaram nossa vida toda."
+      "O receio persistente de mercantilização da marca ou nome de A.A.",
+      "As reações tempestuosas da comunidade diante de boatos ou suspeitas financeiras.",
+      "A irracionalidade das 'tempestades emocionais' coletivas que punem inocentes e culpados."
     ],
-    reflectionPrompt: "Como a incapacidade de manter um relacionamento saudável contribuiu para o seu desgaste íntimo?"
+    reflectionPrompt: "Como você lida com boatos, fofocas ou suspeitas que despertam tempestades emocionais em seu grupo ou vida?"
   },
   {
-    id: "step8-sec11",
-    title: "Para Definir Praticamente a Palavra 'Dano'",
-    subtitle: "O Choque Violento entre Nossos Instintos e os Alheios",
+    id: "trad8-sec11",
+    title: "Os Ousados Pioneiros",
+    subtitle: "Desbravando Campos Externos de Combate ao Álcool",
     paragraphs: [
-      "Poderíamos então perguntar a nós mesmos: O que queremos dizer quando falamos que “prejudicamos” outras pessoas? Que tipos de “danos” se fazem às pessoas, afinal? Para definir a palavra “dano “ de maneira prática, poderíamos dizer que é o resultado do choque entre instintos, que causam prejuízos físicos, mentais, emocionais ou espirituais às pessoas. Se estamos constantemente mal humorados, despertaremos a ira nos outros, se mentimos ou defraudamos, privamos os outros não somente de seus bens materiais, mas de sua segurança emocional e paz de espírito. Na realidade, nós os convidamos a se tornarem desdenhosos e vingativos. Se nossa conduta sexual for egoísta, poderemos despertar o ciúme, a angústia e um forte desejo de nos pagar na mesma moeda."
+      "Ninguém terá sido mais castigado por essas tempestades emocionais do que aqueles AAs suficientemente ousados para empregarem-se em empresas estranhas lidando com o problema do alcoolismo. Uma universidade queria que um membro de A.A. fizesse palestras educativas para o público sobre alcoolismo. Uma companhia desejava um homem de pessoal familiarizado com o assunto. Uma fazenda estadual para alcoólicos queria un gerente que soubesse realmente lidar com beberrões. Uma municipalidade desejava um assistente social que compreendesse aquilo que o álcool pode fazer a uma família. Uma comissão estadual do álcool queria um pesquisador profissional. Estes são apenas uns poucos cargos que os AAs, como indivíduos, foram convidados a desempenhar. Vez por outra, membros de A.A. têm comprado fazendas e casas onde os beberrões mais castigados poderiam encontrar os cuidados de que carecem. A pergunta tem sido sempre esta: atividades desse tipo devem ser taxadas de profissionalismo, face às tradições de A.A.?"
     ],
-    highlightQuote: "Dano prático é o resultado do choque de instintos que causa prejuízos físicos, mentais, emocionais ou espirituais.",
+    highlightQuote: "Atividades desse tipo devem ser taxadas de profissionalismo, face às tradições de A.A.?",
     keyTakeaways: [
-      "O dano é uma colisão involuntária ou consciente que ameaça a segurança alheia.",
-      "Nossos vícios comportamentais (irritabilidade, mentiras) convidam o próximo a reações defensivas extremas."
+      "A demanda social pelo conhecimento vivencial de A.A. em governos, empresas e academias.",
+      "O isolamento e as críticas ferozes sofridas pelos pioneiros que aceitaram esses cargos.",
+      "O dilema ético e tradicional entre servir individualmente à sociedade e preservar as regras da Irmandade."
     ],
-    reflectionPrompt: "Pense em um choque de instintos que você gerou recentemente. Como se deu essa colisão?"
+    reflectionPrompt: "Seu conhecimento e superação do alcoolismo podem beneficiar a sociedade se aplicados de forma técnica?"
   },
   {
-    id: "step8-sec12",
-    title: "Danos Familiares Insuportáveis e Intrepidamente Longos",
-    subtitle: "A Omissão, Frieza, Depressão e o Domínio de Ferro no Lar",
+    id: "trad8-sec12",
+    title: "A Resposta aos Desafios",
+    subtitle: "A Distinção entre Trabalho e Tradição",
     paragraphs: [
-      "Tais comportamentos grosseiros estão longe de ser um catálogo completo dos danos que causamos. Fiquemos a pensar nos menos palpáveis que podem, às vezes, ser igualmente prejudiciais. Suponhamos que em nossa vida familiar somos mesquinhos, irresponsáveis, insensíveis e frios. Suponhamos que somos irritáveis, críticos, impacientes e sem senso de humor, que esbanjamos atenções sobre um membro da família e negligenciamos os outros. Que acontece quando tentamos dominar a família inteira, seja por mão de ferro ou por um dilúvio de instruções minuciosas sobre como devem viver suas vidas hora por hora? Que acontece quando nos espojamos na depressão, a autopiedade saindo por todos os poros e impomos isso a todos os que nos rodeiam? Tal relação de danos causados a outros – os tipos de danos que tornam difícil e freqüentemente insuportável o conviver conosco, alcoólicos ativos – poderia ser ampliada indefinidamente. Quando levamos traços de personalidade como estes para a oficina, o escritório e a companhia de nossos semelhantes, podemos causar danos quase tão extremos quanto aqueles que causamos no lar."
+      "Acreditamos que a resposta é: “Não. Os membros que escolhem essas carreiras não profissionalizam o Décimo Segundo Passo de A.A.” O caminho para esta conclusão foi longo e árduo. A princípio não fomos capazes de perceber o problema propriamente dito. Em outras épocas, no instante em que um A.A. entrava para o serviço dessas empresas, sentia a tentação de usar o nome de Alcoólicos Anônimos com finalidades promocionais e comerciais. Fazendas para alcoólicos, projetos educacionais, legislações estaduais e comissões alardeavam o fato de terem membros de A.A. a seu serviço. Sem pensar, os AAs com tais empregos rompiam desavisadamente seu anonimato a fim de satisfazer suas empresas prediletas."
     ],
-    highlightQuote: "Danos que tornam difícil e freqüentemente insuportável o conviver conosco, alcoólicos ativos...",
+    highlightQuote: "Os membros que escolhem essas carreiras não profissionalizam o Décimo Segundo Passo de A.A.",
     keyTakeaways: [
-      "A frieza, irritabilidade e controle transformam o lar num local de exílio espiritual.",
-      "A autopiedade que emana dos poros impõe desgraça emocional pesada sobre toda a família."
+      "Membros trabalhando em áreas correlatas não estão vendendo o 12º Passo.",
+      "A tentação inicial de usar o selo ou prestígio de A.A. para alavancar negócios ou carreiras.",
+      "A falta de clareza inicial que misturava a atuação profissional privada com o nome de A.A."
     ],
-    reflectionPrompt: "Qual dos comportamentos citados (frieza, controle inflexível, autopiedade) foi mais evidente no seu lar?"
+    reflectionPrompt: "Você consegue separar sua identidade profissional individual da sua vivência dentro de grupos de ajuda mútua?"
   },
   {
-    id: "step8-sec13",
-    title: "Retrocedendo Ano por Ano na História de Vida",
-    subtitle: "O Rebuscar da Memória e a Relação de Ofendidos",
+    id: "trad8-sec13",
+    title: "O Real Problema: Anonimato, Não Profissionalismo",
+    subtitle: "Rompimento de Tradições no Nível Público",
     paragraphs: [
-      "Havendo cuidadosamente revisto toda esta área das relações humanas, e decidido exatamente quais os traços de nossa personalidade que prejudicaram e incomodaram os outros, podemos agora começar a rebuscar nossa memória na busca das pessoas que temos ofendido. Identificar os mais próximos e os mais profundamente feridos não deveria ser difícil. Então, ao retroceder, ano por ano, pelas nossas vidas até onde chegar a memória, certamente formaremos uma longa relação de pessoas que foram afetadas em menor ou maior grau."
+      "Por essa razão, excelentes causas e todos quantos a elas estavam ligados sofreram críticas injustas de grupos de A.A. Na maioria das vezes, tais ataques eram encimados pelos brados de “Profissionalismo! Esse sujeito está ganhando dinheiro às custas de A.A.!” Contudo, nem um só dentre eles havia sido contratado para executar uma tarefa do Décimo Segundo Passo. A infração nos casos citados não era de forma alguma o profissionalismo, mas o rompimento do anonimato. O objetivo único de A.A. estava sendo desacreditado e o nome de Alcoólicos Anônimos indevidamente usado."
     ],
-    highlightQuote: "Ao retroceder, ano por ano, pelas nossas vidas... certamente formaremos uma longa relação.",
+    highlightQuote: "A infração nos casos citados não era de forma alguma o profissionalismo, mas o rompimento do anonimato.",
     keyTakeaways: [
-      "O rebuscar disciplinado da memória sem pular etapas temporais.",
-      "A elaboração metódica e escrita da lista que serve de base para a liberdade espiritual."
+      "O real desvio ético era o uso promocional do nome de A.A. no nível público.",
+      "Ataques equivocados que acusavam de 'profissionalismo' quem apenas trabalhava dignamente.",
+      "A preservação do anonimato público protege tanto o indivíduo quanto a integridade de A.A."
     ],
-    reflectionPrompt: "Mentalize sua infância, adolescência e idade adulta. Dedique alguns minutos para lembrar de rostos outrora ocultos."
+    reflectionPrompt: "Por que a quebra de anonimato em nível de imprensa ou comercialização é prejudicial para a coletividade?"
   },
   {
-    id: "step8-sec14",
-    title: "O Ponto de Vista Calmo, Objetivo e Livre",
-    subtitle: "O Início Definitivo do Fim de Nosso Isolamento Social",
+    id: "trad8-sec14",
+    title: "O Conhecimento Liberto e a Consolidação",
+    subtitle: "Contribuição sem Monopólio",
     paragraphs: [
-      "Deveríamos, é claro, ponderar e pensar cada caso cuidadosamente. Haveremos de querer nos apegar à decisão de admitir as coisas que nós temos feito, ao mesmo tempo em que desculpamos as injúrias feitas a nós, sejam eles reais ou imaginárias. Deveríamos evitar os julgamentos extremos, tanto de nós mesmos quanto das outras pessoas envolvidas. Não devemos enxergar nem os nossos defeitos, nem os deles. Um exame calmo e objetivo será nossa firme intenção.",
-      "Cada vez que vacile nosso lápis, podemos nos fortificar e animar lembrando-nos do que a experiência de A.A. neste passo tem significado para outros. É o começo do fim do nosso isolamento de nossos semelhantes e de Deus."
+      "É significativo, agora, que praticamente nenhum membro de nossa Irmandade quebra seu anonimato no nível público, que a quase totalidade desses temores tenha desaparecido. Nós compreendemos que não temos o direito nem a necessidade de desaconselhar os AAs que desejam trabalhar individualmente nesses campos mais amplos. Seria verdadeiramente anti-social de nossa parte proibi-los de assim fazer. Não podemos fazer de A.A. uma empresa tão fechada a ponto de tornarmos todo o nosso conhecimento e toda a nossa experiência segredos de Estado. Se um membro de A.A. atuando como cidadão, puder converter-se num melhor pesquisador, educador, chefe de pessoal, por que não fazê-lo? Todos ganham e nós nada perdemos com isso. É certo que alguns dos projetos aos quais AAs estiveram ligados foram mal sucedidos, mas isto não influi de forma alguma sobre o princípio envolvido. É este redemoinho de acontecimentos que terminou por consolidar a tradição de A.A. de não-profissionalismo. Nosso Décimo Segundo Passo jamais deve custar dinheiro, mas aqueles que nos servem como trabalhadores fazem jus ao que ganham."
     ],
-    highlightQuote: "Cada vez que vacile nosso lápis... É o começo do fim do nosso isolamento de nossos semelhantes e de Deus.",
+    highlightQuote: "Nosso Décimo Segundo Passo jamais deve custar dinheiro, mas aqueles que nos servem como trabalhadores fazem jus ao que ganham.",
     keyTakeaways: [
-      "Manter neutralidade afetiva ao examinar-se e examinar o próximo.",
-      "Desvincular defeitos da essência das pessoas, focando estritamente em um exame sem paixões duras.",
-      "A caneta ou lápis oscilante é o início da nossa alforria espiritual definitivo."
+      "Não monopólio do conhecimento: as descobertas de A.A. pertencem à humanidade.",
+      "Liberdade para os membros exercerem carreiras de utilidade pública e social.",
+      "Consolidação definitiva do equilíbrio: gratuidade total da ajuda mútua com respeito ao trabalho de suporte pago."
     ],
-    reflectionPrompt: "No momento em que o seu lápis vacila ao registrar um nome, o que ajuda você a persistir na escrita?"
+    reflectionPrompt: "Como você aplica o equilíbrio de dar de graça o seu auxílio sem desvalorizar o trabalho honesto dos outros?"
   }
 ];

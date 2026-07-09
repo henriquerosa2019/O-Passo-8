@@ -1,6 +1,6 @@
 {
-  "name": "Estudo do Oitavo Passo - AA",
-  "description": "Aplicativo de alta fidelidade para estudo interativo e reflexão do Oitavo Passo do Grupo AA On Line",
+  "name": "Estudo da Oitava Tradição - AA",
+  "description": "Aplicativo de alta fidelidade para estudo interativo e reflexão da Oitava Tradição do Grupo AA On Line",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

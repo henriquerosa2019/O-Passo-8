@@ -22,12 +22,12 @@ export default function InventorySheet() {
 
   // Load from localStorage
   useEffect(() => {
-    const saved = localStorage.getItem('aa_step8_inventory');
+    const saved = localStorage.getItem('aa_tradition8_inventory');
     if (saved) {
       try {
         setItems(JSON.parse(saved));
       } catch (e) {
-        console.error("Error reading step 8 inventory", e);
+        console.error("Error reading tradition 8 inventory", e);
       }
     }
   }, []);
@@ -35,7 +35,7 @@ export default function InventorySheet() {
   // Save to localStorage
   const saveItems = (newItems: InventoryItem[]) => {
     setItems(newItems);
-    localStorage.setItem('aa_step8_inventory', JSON.stringify(newItems));
+    localStorage.setItem('aa_tradition8_inventory', JSON.stringify(newItems));
   };
 
   const handleAddItem = (e: React.FormEvent) => {
