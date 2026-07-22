@@ -22,12 +22,12 @@ export default function InventorySheet() {
 
   // Load from localStorage
   useEffect(() => {
-    const saved = localStorage.getItem('aa_tradition8_inventory');
+    const saved = localStorage.getItem('aa_step9_inventory');
     if (saved) {
       try {
         setItems(JSON.parse(saved));
       } catch (e) {
-        console.error("Error reading tradition 8 inventory", e);
+        console.error("Error reading step 9 inventory", e);
       }
     }
   }, []);
@@ -35,7 +35,7 @@ export default function InventorySheet() {
   // Save to localStorage
   const saveItems = (newItems: InventoryItem[]) => {
     setItems(newItems);
-    localStorage.setItem('aa_tradition8_inventory', JSON.stringify(newItems));
+    localStorage.setItem('aa_step9_inventory', JSON.stringify(newItems));
   };
 
   const handleAddItem = (e: React.FormEvent) => {
@@ -99,7 +99,7 @@ export default function InventorySheet() {
     }
     
     let text = `==================================================\n`;
-    text += `   RELAÇÃO DE REPARAÇÕES — MEU OITAVO PASSO AA\n`;
+    text += `   RELAÇÃO DE REPARAÇÕES — MEU NONO PASSO AA\n`;
     text += `   Gerado em: ${new Date().toLocaleDateString('pt-BR')} ${new Date().toLocaleTimeString('pt-BR')}\n`;
     text += `   Grupo AA On Line Estudos - Dia 03/06/2026\n`;
     text += `==================================================\n\n`;
@@ -117,13 +117,13 @@ export default function InventorySheet() {
       text += `--------------------------------------------------\n`;
     });
 
-    text += `\n“Fizemos uma relação de todas as pessoas a quem tínhamos prejudicado e nos dispusemos a reparar os danos a elas causados.”\n`;
+    text += `\n“Fizemos reparações diretas dos danos causados a tais pessoas, sempre que possível, salvo quando fazê-las significasse prejudicá-las ou a outrem.”\n`;
 
     const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `AA_Oitavo_Passo_Relacao_${Date.now()}.txt`;
+    link.download = `AA_Nono_Passo_Relacao_${Date.now()}.txt`;
     link.click();
     URL.revokeObjectURL(url);
   };

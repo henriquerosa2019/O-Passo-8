@@ -21,7 +21,7 @@ export default function StudyNotebook({ activeSection, sections }: StudyNotebook
 
   // Load all reflections from localStorage
   useEffect(() => {
-    const saved = localStorage.getItem('aa_tradition8_reflections');
+    const saved = localStorage.getItem('aa_step9_reflections');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -40,7 +40,7 @@ export default function StudyNotebook({ activeSection, sections }: StudyNotebook
   const handleSaveNote = (textToSave: string) => {
     const updated = { ...allNotes, [activeSection.id]: textToSave };
     setAllNotes(updated);
-    localStorage.setItem('aa_tradition8_reflections', JSON.stringify(updated));
+    localStorage.setItem('aa_step9_reflections', JSON.stringify(updated));
     setIsSaved(true);
     setTimeout(() => {
       setIsSaved(false);
@@ -60,7 +60,7 @@ export default function StudyNotebook({ activeSection, sections }: StudyNotebook
       const updated = { ...allNotes };
       delete updated[activeSection.id];
       setAllNotes(updated);
-      localStorage.setItem('aa_tradition8_reflections', JSON.stringify(updated));
+      localStorage.setItem('aa_step9_reflections', JSON.stringify(updated));
     }
   };
 
@@ -72,7 +72,7 @@ export default function StudyNotebook({ activeSection, sections }: StudyNotebook
     }
 
     let report = `==================================================\n`;
-    report += `    CADERNO DE REFLEXÕES — MINHA OITAVA TRADIÇÃO AA\n`;
+    report += `    CADERNO DE REFLEXÕES — MEU NONO PASSO AA\n`;
     report += `    Grupo de Estudo AA On Line — Dia 03/06/2026\n`;
     report += `    Páginas respondidas: ${savedCount} de ${sections.length}\n`;
     report += `    Gerado em: ${new Date().toLocaleDateString('pt-BR')}\n`;
@@ -94,7 +94,7 @@ export default function StudyNotebook({ activeSection, sections }: StudyNotebook
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `AA_Estudo_Oitava_Tradicao_Reflexoes_${Date.now()}.txt`;
+    link.download = `AA_Estudo_Nono_Passo_Reflexoes_${Date.now()}.txt`;
     link.click();
     URL.revokeObjectURL(url);
   };

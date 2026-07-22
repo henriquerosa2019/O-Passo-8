@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { TRADITION_EIGHT_SECTIONS } from './data';
+import { NINTH_STEP_SECTIONS } from './data';
 import SectionReader from './components/SectionReader';
 import StudyNotebook from './components/StudyNotebook';
 import InventorySheet from './components/InventorySheet';
@@ -46,7 +46,7 @@ function parseAnyInput(text: string): ParsedBackupData {
   if (trimmed.startsWith('{')) {
     try {
       const parsed = JSON.parse(trimmed);
-      if (parsed && (parsed.app === "aa_tradition8_study" || parsed.inventory || parsed.reflections || parsed.bookmarks)) {
+      if (parsed && (parsed.app === "aa_step9_study" || parsed.inventory || parsed.reflections || parsed.bookmarks)) {
         return {
           inventory: parsed.inventory,
           reflections: parsed.reflections,
@@ -63,7 +63,7 @@ function parseAnyInput(text: string): ParsedBackupData {
     const decoded = decodeURIComponent(escape(atob(trimmed)));
     if (decoded.startsWith('{')) {
       const parsed = JSON.parse(decoded);
-      if (parsed && (parsed.app === "aa_tradition8_study" || parsed.inventory || parsed.reflections || parsed.bookmarks)) {
+      if (parsed && (parsed.app === "aa_step9_study" || parsed.inventory || parsed.reflections || parsed.bookmarks)) {
         return {
           inventory: parsed.inventory,
           reflections: parsed.reflections,
@@ -103,12 +103,12 @@ function parseAnyInput(text: string): ParsedBackupData {
         }
 
         const title = chapMatch[2].trim();
-        const found = TRADITION_EIGHT_SECTIONS.find(s => s.title.toLowerCase() === title.toLowerCase());
+        const found = NINTH_STEP_SECTIONS.find(s => s.title.toLowerCase() === title.toLowerCase());
         if (found) {
           currentSectionId = found.id;
         } else {
           const idx = parseInt(chapMatch[1]) - 1;
-          const foundAlternative = TRADITION_EIGHT_SECTIONS[idx];
+          const foundAlternative = NINTH_STEP_SECTIONS[idx];
           if (foundAlternative) {
             currentSectionId = foundAlternative.id;
           }
@@ -270,11 +270,11 @@ export default function App() {
   const getBackupDataObject = () => {
     return {
       version: 1,
-      app: "aa_tradition8_study",
+      app: "aa_step9_study",
       timestamp: new Date().toISOString(),
-      inventory: JSON.parse(localStorage.getItem('aa_tradition8_inventory') || '[]'),
-      reflections: JSON.parse(localStorage.getItem('aa_tradition8_reflections') || '{}'),
-      bookmarks: JSON.parse(localStorage.getItem('aa_tradition8_bookmarks') || '{}'),
+      inventory: JSON.parse(localStorage.getItem('aa_step9_inventory') || '[]'),
+      reflections: JSON.parse(localStorage.getItem('aa_step9_reflections') || '{}'),
+      bookmarks: JSON.parse(localStorage.getItem('aa_step9_bookmarks') || '{}'),
     };
   };
 
@@ -285,7 +285,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `AA_Oitava_Tradicao_Completa_Backup_${new Date().toISOString().split('T')[0]}.json`;
+    link.download = `AA_Nono_Passo_Completo_Backup_${new Date().toISOString().split('T')[0]}.json`;
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -319,10 +319,10 @@ export default function App() {
         }
 
         if (window.confirm(confirmMsg)) {
-          if (parsed.inventory) localStorage.setItem('aa_tradition8_inventory', JSON.stringify(parsed.inventory));
-          if (parsed.reflections) localStorage.setItem('aa_tradition8_reflections', JSON.stringify(parsed.reflections));
+          if (parsed.inventory) localStorage.setItem('aa_step9_inventory', JSON.stringify(parsed.inventory));
+          if (parsed.reflections) localStorage.setItem('aa_step9_reflections', JSON.stringify(parsed.reflections));
           if (parsed.bookmarks) {
-            localStorage.setItem('aa_tradition8_bookmarks', JSON.stringify(parsed.bookmarks));
+            localStorage.setItem('aa_step9_bookmarks', JSON.stringify(parsed.bookmarks));
             setBookmarks(parsed.bookmarks);
           }
           setImportTrigger(prev => prev + 1);
@@ -366,10 +366,10 @@ export default function App() {
       }
 
       if (window.confirm(confirmMsg)) {
-        if (parsed.inventory) localStorage.setItem('aa_tradition8_inventory', JSON.stringify(parsed.inventory));
-        if (parsed.reflections) localStorage.setItem('aa_tradition8_reflections', JSON.stringify(parsed.reflections));
+        if (parsed.inventory) localStorage.setItem('aa_step9_inventory', JSON.stringify(parsed.inventory));
+        if (parsed.reflections) localStorage.setItem('aa_step9_reflections', JSON.stringify(parsed.reflections));
         if (parsed.bookmarks) {
-          localStorage.setItem('aa_tradition8_bookmarks', JSON.stringify(parsed.bookmarks));
+          localStorage.setItem('aa_step9_bookmarks', JSON.stringify(parsed.bookmarks));
           setBookmarks(parsed.bookmarks);
         }
         setImportTrigger(prev => prev + 1);
@@ -390,21 +390,21 @@ export default function App() {
 
   // Load bookmarks & theme configuration from local storage
   useEffect(() => {
-    const savedBookmarks = localStorage.getItem('aa_tradition8_bookmarks');
+    const savedBookmarks = localStorage.getItem('aa_step9_bookmarks');
     if (savedBookmarks) {
       try {
         setBookmarks(JSON.parse(savedBookmarks));
       } catch (e) {
-        console.error("Error reading tradition 8 bookmarks", e);
+        console.error("Error reading step 9 bookmarks", e);
       }
     }
 
-    const savedTheme = localStorage.getItem('aa_tradition8_theme');
+    const savedTheme = localStorage.getItem('aa_step9_theme');
     if (savedTheme && (savedTheme === 'sepia' || savedTheme === 'dark' || savedTheme === 'light')) {
       setTheme(savedTheme);
     }
 
-    const savedFontSize = localStorage.getItem('aa_tradition8_fontsize');
+    const savedFontSize = localStorage.getItem('aa_step9_fontsize');
     if (savedFontSize && (savedFontSize === 'base' || savedFontSize === 'lg' || savedFontSize === 'xl' || savedFontSize === '2xl')) {
       setFontSize(savedFontSize as any);
     }
@@ -412,11 +412,11 @@ export default function App() {
 
   // Save layout configurations on changes
   useEffect(() => {
-    localStorage.setItem('aa_tradition8_theme', theme);
+    localStorage.setItem('aa_step9_theme', theme);
   }, [theme]);
 
   useEffect(() => {
-    localStorage.setItem('aa_tradition8_fontsize', fontSize);
+    localStorage.setItem('aa_step9_fontsize', fontSize);
   }, [fontSize]);
 
   // Timer Tick
@@ -457,7 +457,7 @@ export default function App() {
     const query = searchQuery.toLowerCase();
     const results: typeof searchResults = [];
 
-    TRADITION_EIGHT_SECTIONS.forEach((sec, sIdx) => {
+    NINTH_STEP_SECTIONS.forEach((sec, sIdx) => {
       // Search in title
       if (sec.title.toLowerCase().includes(query) || (sec.subtitle && sec.subtitle.toLowerCase().includes(query))) {
         results.push({
@@ -486,7 +486,7 @@ export default function App() {
 
   const changeSection = (delta: number) => {
     const target = currentIdx + delta;
-    if (target >= 0 && target < TRADITION_EIGHT_SECTIONS.length) {
+    if (target >= 0 && target < NINTH_STEP_SECTIONS.length) {
       setCurrentIdx(target);
     }
   };
@@ -494,7 +494,7 @@ export default function App() {
   const handleToggleBookmark = (paragraphId: string) => {
     const updated = { ...bookmarks, [paragraphId]: !bookmarks[paragraphId] };
     setBookmarks(updated);
-    localStorage.setItem('aa_tradition8_bookmarks', JSON.stringify(updated));
+    localStorage.setItem('aa_step9_bookmarks', JSON.stringify(updated));
   };
 
   const formatTimer = (totalSecs: number) => {
@@ -504,7 +504,7 @@ export default function App() {
     return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
   };
 
-  const activeSection = TRADITION_EIGHT_SECTIONS[currentIdx];
+  const activeSection = NINTH_STEP_SECTIONS[currentIdx];
 
   // Map font-size options
   const fontSizeMapping = {
@@ -520,9 +520,9 @@ export default function App() {
         {/* ROYAL HEADER */}
         <header className="royal-header">
           <span className="group-tag">Grupo AA On Line Estudos — DIA 03/06/2026</span>
-          <h1>OITAVA TRADIÇÃO</h1>
+          <h1>NONO PASSO</h1>
           <div className="step-subtitle">
-            “Alcoólicos Anônimos deverá manter-se sempre não-profissional, embora nossos centros de serviços possam contratar funcionários especializados.”
+            “Fizemos reparações diretas dos danos causados a tais pessoas, sempre que possível, salvo quando fazê-las significasse prejudicá-las ou a outrem.”
           </div>
         </header>
 
@@ -530,7 +530,7 @@ export default function App() {
         <div className="progress-container">
           <div 
             className="progress-bar" 
-            style={{ width: `${((currentIdx + 1) / TRADITION_EIGHT_SECTIONS.length) * 100}%` }}
+            style={{ width: `${((currentIdx + 1) / NINTH_STEP_SECTIONS.length) * 100}%` }}
           />
         </div>
 
@@ -569,14 +569,14 @@ export default function App() {
                   onChange={(e) => setCurrentIdx(parseInt(e.target.value))}
                   className="chapter-selector dark:bg-stone-800 dark:border-stone-700 dark:text-stone-200"
                 >
-                  {TRADITION_EIGHT_SECTIONS.map((sec, idx) => (
+                  {NINTH_STEP_SECTIONS.map((sec, idx) => (
                     <option key={sec.id} value={idx}>
                       {idx + 1}. {sec.title}
                     </option>
                   ))}
                 </select>
                 <span className="page-indicator dark:bg-stone-800 dark:border-stone-700 dark:text-stone-200">
-                  {currentIdx + 1} / {TRADITION_EIGHT_SECTIONS.length}
+                  {currentIdx + 1} / {NINTH_STEP_SECTIONS.length}
                 </span>
               </div>
             )}
@@ -673,7 +673,7 @@ export default function App() {
           <div className="bg-white dark:bg-stone-850 border border-stone-200 dark:border-stone-700 p-4 mx-6 my-4 rounded-xl shadow-xs">
             <div className="flex items-center justify-between gap-4 mb-3 border-b border-stone-100 dark:border-stone-750 pb-2">
               <h4 className="text-xs font-bold text-[#0F2860] dark:text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
-                <Search size={14} /> Localizador de Termos na Oitava Tradição
+                <Search size={14} /> Localizador de Termos no Nono Passo
               </h4>
               <button 
                 onClick={() => {
@@ -688,7 +688,7 @@ export default function App() {
             
             <input 
               type="text"
-              placeholder="Digite termos para busca instantânea (ex: 'auto-suficiência', 'doação', 'sacola', 'financeiro')..."
+              placeholder="Digite termos para busca instantânea (ex: 'reparações', 'prudência', 'cônjuge', 'firma')..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full bg-[#FAF8F5] dark:bg-stone-900 border border-stone-300 dark:border-stone-700 rounded-lg px-3 py-2 text-xs text-stone-850 dark:text-stone-100 focus:outline-[#0F2860] mb-3"
@@ -746,7 +746,7 @@ export default function App() {
               <div className="lg:col-span-4" key={`notebook-wrap-${importTrigger}`}>
                 <StudyNotebook 
                   activeSection={activeSection}
-                  sections={TRADITION_EIGHT_SECTIONS}
+                  sections={NINTH_STEP_SECTIONS}
                 />
               </div>
             </div>
@@ -758,13 +758,13 @@ export default function App() {
                   Estudo Consecutivo Integral
                 </span>
                 <h2 className="font-serif text-3xl font-bold mt-2 text-[#0F2860] dark:text-white">
-                  OITAVA TRADIÇÃO — TEXTO NA ÍNTEGRA
+                  NONO PASSO — TEXTO NA ÍNTEGRA
                 </h2>
                 <div className="divider-separator">◆ ◆ ◆</div>
               </div>
 
               <div className="space-y-12">
-                {TRADITION_EIGHT_SECTIONS.map((sec, idx) => (
+                {NINTH_STEP_SECTIONS.map((sec, idx) => (
                   <div key={sec.id} className="continuous-section border-b border-dashed border-stone-200 dark:border-stone-800 pb-8 last:border-0 last:pb-0">
                     <div className="flex items-center gap-3 mb-4">
                       <span className="text-sm font-bold bg-[#0F2860] text-white w-7 h-7 rounded-full flex items-center justify-center">
@@ -825,7 +825,7 @@ export default function App() {
 
             <button
               onClick={() => changeSection(1)}
-              disabled={currentIdx === TRADITION_EIGHT_SECTIONS.length - 1}
+              disabled={currentIdx === NINTH_STEP_SECTIONS.length - 1}
               className="px-4 py-2 bg-[#0F2860] hover:bg-[#1A3E8B] text-white font-bold rounded-lg text-xs disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1.5 shadow-xs transition-colors"
             >
               Próximo <ChevronRight size={16} />
@@ -848,7 +848,7 @@ export default function App() {
         {/* ROYAL FOOTER */}
         <footer className="royal-footer">
           <div className="footer-tagline">
-            “Alcoólicos Anônimos deverá manter-se sempre não-profissional, embora nossos centros de serviços possam contratar funcionários especializados.”
+            “Fizemos reparações diretas dos danos causados a tais pessoas, sempre que possível, salvo quando fazê-las significasse prejudicá-las ou a outrem.”
           </div>
           <p className="max-w-2xl mx-auto text-[11px] opacity-75 leading-relaxed">
             Texto na íntegra transcrito de "Alcoólicos Anônimos" para aprofundamento literário e terapêutico dos membros da comunidade.
